@@ -144,6 +144,9 @@ describe('authentication experience', () => {
       .mockResolvedValueOnce(
         jsonResponse({ items: [], total: 0, limit: 20, offset: 0 }, 200),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({ items: [], total: 0, limit: 50, offset: 0 }, 200),
+      )
     const user = userEvent.setup()
 
     render(<App />)
@@ -152,8 +155,17 @@ describe('authentication experience', () => {
 
     expect(await screen.findByRole('heading', { name: 'Produtos' })).toBeInTheDocument()
     expect(await screen.findByText('Nenhum produto cadastrado ainda.')).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Menu principal' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Gerenciar produtos' }))
+      .toHaveAttribute('aria-current', 'page')
+
+    await user.click(screen.getByRole('button', { name: 'Gerenciar clientes' }))
+    expect(await screen.findByRole('heading', { name: 'Clientes' })).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Menu principal' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Gerenciar clientes' }))
+      .toHaveAttribute('aria-current', 'page')
     expect(fetchMock).toHaveBeenLastCalledWith(
-      'http://127.0.0.1:8000/api/v1/products?limit=20&offset=0',
+      'http://127.0.0.1:8000/api/v1/customers?limit=20&offset=0',
       expect.objectContaining({ credentials: 'include' }),
     )
   })
