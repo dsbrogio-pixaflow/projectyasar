@@ -162,7 +162,7 @@ function App() {
   }
 
   return (
-    <main className="page-shell">
+    <div className={`page-shell${user ? ' page-shell-authenticated' : ''}`}>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Yasar, página inicial">
           <span className="brand-mark" aria-hidden="true">Y</span>
@@ -171,29 +171,34 @@ function App() {
         <span className="topbar-caption">Gestão simples, feita para você</span>
       </header>
 
-      <section className="auth-layout">
-        <div className="intro-panel">
-          <p className="eyebrow">GESTÃO DO SEU NEGÓCIO</p>
-          <h1>Mais clareza para cuidar do que você construiu.</h1>
-          <p className="intro-copy">
-            Clientes, produtos, vendas e entregas em um só lugar. Entre para continuar
-            organizando o seu dia.
-          </p>
-          <ul className="feature-list" aria-label="Recursos do sistema">
-            <li><span aria-hidden="true">01</span> Clientes e aniversários</li>
-            <li><span aria-hidden="true">02</span> Produtos e estoque</li>
-            <li><span aria-hidden="true">03</span> Vendas, entregas e financeiro</li>
-            <li><span aria-hidden="true">04</span> Painel de indicadores</li>
-            <li><span aria-hidden="true">05</span> Calendário e aniversários</li>
-          </ul>
-          <div className="decorative-orbit" aria-hidden="true">
-            <span />
-            <span />
-            <span />
+      <main className={user ? 'workspace-layout' : 'auth-layout'}>
+        {!user && (
+          <div className="intro-panel">
+            <p className="eyebrow">GESTÃO DO SEU NEGÓCIO</p>
+            <h1>Mais clareza para cuidar do que você construiu.</h1>
+            <p className="intro-copy">
+              Clientes, produtos, vendas e entregas em um só lugar. Entre para continuar
+              organizando o seu dia.
+            </p>
+            <ul className="feature-list" aria-label="Recursos do sistema">
+              <li><span aria-hidden="true">01</span> Clientes e aniversários</li>
+              <li><span aria-hidden="true">02</span> Produtos e estoque</li>
+              <li><span aria-hidden="true">03</span> Vendas, entregas e financeiro</li>
+              <li><span aria-hidden="true">04</span> Painel de indicadores</li>
+              <li><span aria-hidden="true">05</span> Calendário e aniversários</li>
+            </ul>
+            <div className="decorative-orbit" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
-        </div>
+        )}
 
-        <section className="auth-card" aria-labelledby="auth-heading">
+        <section
+          className={user ? 'workspace-sidebar' : 'auth-card'}
+          aria-labelledby="auth-heading"
+        >
           {isCheckingSession ? (
             <div className="session-loading" role="status">
               Verificando sua sessão…
@@ -210,113 +215,90 @@ function App() {
                 Sua conta está conectada. Gerencie clientes, produtos, estoque,
                 vendas, entregas, financeiro, calendário e indicadores do seu negócio.
               </p>
-              <div className="account-actions">
+              <nav className="account-actions" aria-label="Menu principal">
                 <button
-                  className="primary-button"
+                  className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'dashboard' ? null : 'dashboard'
-                  ))}
+                  aria-current={activeModule === 'dashboard' ? 'page' : undefined}
+                  onClick={() => setActiveModule('dashboard')}
                 >
-                  {activeModule === 'dashboard' ? 'Voltar ao resumo' : 'Ver painel'}
-                </button>
-                <button
-                  className={activeModule === 'customers' ? 'primary-button' : 'secondary-button'}
-                  type="button"
-                  onClick={() => {
-                    const next = activeModule === 'customers' ? null : 'customers'
-                    setActiveModule(next)
-                    if (next) {
-                      setTimeout(() => {
-                        document.getElementById('customers-manager-section')?.scrollIntoView({ behavior: 'smooth' })
-                      }, 100)
-                    }
-                  }}
-                >
-                  {activeModule === 'customers' ? 'Fechar clientes' : 'Gerenciar clientes'}
-                </button>
-                <button
-                  className={activeModule === 'products' ? 'primary-button' : 'secondary-button'}
-                  type="button"
-                  onClick={() => {
-                    const next = activeModule === 'products' ? null : 'products'
-                    setActiveModule(next)
-                    if (next) {
-                      setTimeout(() => {
-                        document.getElementById('products-manager-section')?.scrollIntoView({ behavior: 'smooth' })
-                      }, 100)
-                    }
-                  }}
-                >
-                  {activeModule === 'products' ? 'Fechar produtos' : 'Gerenciar produtos'}
+                  Ver painel
                 </button>
                 <button
                   className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'inventory' ? null : 'inventory'
-                  ))}
+                  aria-current={activeModule === 'customers' ? 'page' : undefined}
+                  onClick={() => setActiveModule('customers')}
                 >
-                  {activeModule === 'inventory' ? 'Voltar ao resumo' : 'Gerenciar estoque'}
+                  Gerenciar clientes
                 </button>
                 <button
                   className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'sales' ? null : 'sales'
-                  ))}
+                  aria-current={activeModule === 'products' ? 'page' : undefined}
+                  onClick={() => setActiveModule('products')}
                 >
-                  {activeModule === 'sales' ? 'Voltar ao resumo' : 'Gerenciar vendas'}
+                  Gerenciar produtos
                 </button>
                 <button
                   className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'deliveries' ? null : 'deliveries'
-                  ))}
+                  aria-current={activeModule === 'inventory' ? 'page' : undefined}
+                  onClick={() => setActiveModule('inventory')}
                 >
-                  {activeModule === 'deliveries' ? 'Voltar ao resumo' : 'Gerenciar entregas'}
+                  Gerenciar estoque
                 </button>
                 <button
                   className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'finance' ? null : 'finance'
-                  ))}
+                  aria-current={activeModule === 'sales' ? 'page' : undefined}
+                  onClick={() => setActiveModule('sales')}
                 >
-                  {activeModule === 'finance' ? 'Voltar ao resumo' : 'Gerenciar financeiro'}
+                  Gerenciar vendas
                 </button>
                 <button
                   className="secondary-button"
                   type="button"
-                  onClick={() => setActiveModule((module) => (
-                    module === 'calendar' ? null : 'calendar'
-                  ))}
+                  aria-current={activeModule === 'deliveries' ? 'page' : undefined}
+                  onClick={() => setActiveModule('deliveries')}
                 >
-                  {activeModule === 'calendar' ? 'Voltar ao resumo' : 'Abrir calendário'}
+                  Gerenciar entregas
+                </button>
+                <button
+                  className="secondary-button"
+                  type="button"
+                  aria-current={activeModule === 'finance' ? 'page' : undefined}
+                  onClick={() => setActiveModule('finance')}
+                >
+                  Gerenciar financeiro
+                </button>
+                <button
+                  className="secondary-button"
+                  type="button"
+                  aria-current={activeModule === 'calendar' ? 'page' : undefined}
+                  onClick={() => setActiveModule('calendar')}
+                >
+                  Abrir calendário
                 </button>
                 {user.role === 'admin' && (
                   <button
                     className="secondary-button"
                     type="button"
-                    onClick={() => setActiveModule((module) => (
-                      module === 'admin-users' ? null : 'admin-users'
-                    ))}
+                    aria-current={activeModule === 'admin-users' ? 'page' : undefined}
+                    onClick={() => setActiveModule('admin-users')}
                   >
-                    {activeModule === 'admin-users'
-                      ? 'Voltar ao resumo'
-                      : 'Administrar usuários'}
+                    Administrar usuários
                   </button>
                 )}
-                <button
-                  className="secondary-button"
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Saindo…' : 'Sair da conta'}
-                </button>
-              </div>
+              </nav>
+              <button
+                className="secondary-button logout-button"
+                type="button"
+                onClick={handleLogout}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Saindo…' : 'Sair da conta'}
+              </button>
             </div>
           ) : (
             <>
@@ -449,28 +431,39 @@ function App() {
             </>
           )}
         </section>
-        {user && activeModule === 'customers' && <CustomersPage />}
-        {user && activeModule === 'products' && <ProductsPage />}
-        {user && activeModule === 'inventory' && <InventoryPage />}
-        {user && activeModule === 'sales' && <SalesPage />}
-        {user && activeModule === 'deliveries' && <DeliveriesPage />}
-        {user && activeModule === 'finance' && <FinancePage />}
-        {user && activeModule === 'dashboard' && <DashboardPage />}
-        {user && activeModule === 'calendar' && <CalendarPage />}
-        {user && activeModule === 'admin-users' && user.role === 'admin' && (
-          <AdminUsersPage
-            currentUserId={user.id}
-            onCurrentUserUpdated={handleAdminUserUpdated}
-            onCurrentUserDeleted={handleAdminUserDeleted}
-          />
+        {user && (
+          <section className="workspace-content" aria-label="Conteúdo do módulo">
+            {activeModule === null && (
+              <section className="workspace-welcome">
+                <span className="eyebrow">ESPAÇO DO SEU NEGÓCIO</span>
+                <h1>Escolha uma área para começar.</h1>
+                <p>Escolha uma opção no menu para começar.</p>
+              </section>
+            )}
+            {activeModule === 'customers' && <CustomersPage />}
+            {activeModule === 'products' && <ProductsPage />}
+            {activeModule === 'inventory' && <InventoryPage />}
+            {activeModule === 'sales' && <SalesPage />}
+            {activeModule === 'deliveries' && <DeliveriesPage />}
+            {activeModule === 'finance' && <FinancePage />}
+            {activeModule === 'dashboard' && <DashboardPage />}
+            {activeModule === 'calendar' && <CalendarPage />}
+            {activeModule === 'admin-users' && user.role === 'admin' && (
+              <AdminUsersPage
+                currentUserId={user.id}
+                onCurrentUserUpdated={handleAdminUserUpdated}
+                onCurrentUserDeleted={handleAdminUserDeleted}
+              />
+            )}
+          </section>
         )}
-      </section>
+      </main>
 
       <footer className="page-footer">
         <span>Yasar · Gestão do seu negócio</span>
         <span>Seus dados protegidos em cada acesso</span>
       </footer>
-    </main>
+    </div>
   )
 }
 
