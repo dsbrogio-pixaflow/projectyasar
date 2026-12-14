@@ -95,6 +95,15 @@ def create_app() -> FastAPI:
     application.include_router(sales_router, prefix="/api/v1")
     application.include_router(delivery_methods_router, prefix="/api/v1")
 
+    @application.get("/", tags=["health"])
+    async def api_home() -> dict[str, str]:
+        return {
+            "message": "Projeto Yasar API",
+            "docs": "/docs",
+            "health": "/health",
+            "api": "/api/v1",
+        }
+
     @application.get("/health", tags=["health"])
     async def health_check() -> dict[str, str]:
         return {"status": "ok"}

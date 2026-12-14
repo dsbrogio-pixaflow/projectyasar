@@ -1,6 +1,6 @@
 # Backend
 
-API REST em FastAPI. O endpoint `GET /health` verifica se a aplicacao esta respondendo; ele nao testa a conexao com o banco.
+API REST em FastAPI. `GET /` informa os caminhos da documentacao, health check e API versionada. O endpoint `GET /health` verifica se a aplicacao esta respondendo; ele nao testa a conexao com o banco.
 
 ## Executar no Windows
 
