@@ -45,6 +45,24 @@ afterEach(() => {
 })
 
 describe('calendar management', () => {
+  it('opens the current month and labels it in the local timezone', async () => {
+    const fetchMock = vi.mocked(fetch)
+    fetchMock.mockResolvedValueOnce(jsonResponse(calendarMonth([])))
+    const today = new Date()
+    const expectedMonth = new Intl.DateTimeFormat('pt-BR', {
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(today.getFullYear(), today.getMonth(), 1))
+
+    render(<CalendarPage />)
+
+    expect(await screen.findByRole('heading', { name: expectedMonth })).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledWith(
+      `http://127.0.0.1:8000/api/v1/calendar?year=${today.getFullYear()}&month=${today.getMonth() + 1}`,
+      expect.objectContaining({ credentials: 'include' }),
+    )
+  })
+
   it('shows birthdays as read-only and removes a single manual event', async () => {
     const fetchMock = vi.mocked(fetch)
     fetchMock
