@@ -22,6 +22,7 @@ const eventTypeLabels: Record<CalendarEventType, string> = {
 const monthFormatter = new Intl.DateTimeFormat('pt-BR', {
   month: 'long',
   year: 'numeric',
+  timeZone: 'UTC',
 })
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
   dateStyle: 'full',
